@@ -1,54 +1,75 @@
 
 import UIKit
 
-class ViewController: UIViewController {
+//MARK: - ViewController
 
-    @IBOutlet private weak var counterValue: UILabel!
-    @IBOutlet private weak var increaseValue: UIButton!
-    @IBOutlet private weak var decreaseValue: UIButton!
-    @IBOutlet private weak var resetValue: UIButton!
-    @IBOutlet private weak var dateInfo: UITextView!
-   
+final class ViewController: UIViewController {
+    
+    //MARK: - IBOutlets
+    
+    @IBOutlet weak var counterLabel: UILabel!
+    @IBOutlet weak var increaseButton: UIButton!
+    @IBOutlet weak var decreaseButton: UIButton!
+    @IBOutlet weak var resetButton: UIButton!
+    @IBOutlet weak var logTextView: UITextView!
+    
+    //MARK: - Properties
+    
     private var counter: Int = 0
     
     
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        // Do any additional setup after loading the view.
-    }
-    
     private var dateFormatter: DateFormatter {
         let formatter = DateFormatter()
-               formatter.dateStyle = .short
-               formatter.timeStyle = .medium
-               formatter.locale = Locale(identifier: "ru_Ru")
-               return formatter
+        formatter.dateStyle = .short
+        formatter.timeStyle = .medium
+        formatter.locale = Locale(identifier: "ru_Ru")
+        return formatter
     }
     
-    @IBAction func insreaseValue(_ sender: Any) {
-        let now = dateFormatter.string(from: Date())
+    //MARK: - Lifecycle
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        updateCounterLabel()
+    }
+    
+    //MARK: - Actions
+    
+   
+    @IBAction func didTapIncreaseButton(_ sender: Any) {
         counter += 1
-        counterValue.text = "\(counter)"
-        dateInfo.text += "\n[\(now)] Значение изменено на + 1"
+        logChange("+ 1")
+        updateCounterLabel()
     }
     
-    @IBAction func decreaseValue(_ sender: Any) {
-        let now = dateFormatter.string(from: Date())
+    @IBAction func didTapDecreaseButton(_ sender: Any) {
         if counter > 0 {
             counter -= 1
-            counterValue.text = "\(counter)"
-            dateInfo.text += "\n[\(now)] Значение изменено на - 1"
+            logChange("- 1")
         } else {
-            counterValue.text = "\(counter)"
-            dateInfo.text += "\n[\(now)] Попытка уменьшить значение счётчика ниже 0"
+            logMessage("Попытка уменьшить значение счетчика ниже 0")
         }
+        updateCounterLabel()
     }
     
-    @IBAction func resetValue(_ sender: Any) {
-        let now = dateFormatter.string(from: Date())
+    @IBAction func didTapResetButton(_ sender: Any) {
         counter = 0
-        counterValue.text = "\(counter)"
-        dateInfo.text += "\n[\(now)] Значение сброшено"
+        logMessage("Значение сброшено")
+        updateCounterLabel()
+    }
+    
+    //MARK: - Private Methods
+    private func updateCounterLabel() {
+        counterLabel.text = "\(counter)"
+    }
+    
+    private func logChange( _ change: String) {
+        let now = dateFormatter.string(from: Date())
+        logTextView.text += "\n[\(now)] Значение изменено на \(change)"
+    }
+    
+    private func logMessage(_ message: String) {
+        let now = dateFormatter.string(from: Date())
+        logTextView.text += "\n[\(now)] \(message)"
     }
 }
-
