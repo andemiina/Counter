@@ -1,9 +1,3 @@
-//
-//  AppDelegate.swift
-//  Counter
-//
-//  Created by Анна Демина on 20.01.2026.
-//
 
 import UIKit
 
